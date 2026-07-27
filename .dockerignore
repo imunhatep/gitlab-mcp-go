@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+.claude
+.remember
+.superpowers
+bin
+dist
+docs
+*.out
+.env
+README.md
+Dockerfile
+Containerfile
+.dockerignore
