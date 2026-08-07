@@ -7,9 +7,9 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
-	"github.com/imunhatep/gitlab-mcp/internal/gitlabx"
-	"github.com/imunhatep/gitlab-mcp/internal/logcompact"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/gitlabx"
+	"github.com/imunhatep/gitlab-mcp-go/internal/logcompact"
 )
 
 type PipelinesBackend interface {

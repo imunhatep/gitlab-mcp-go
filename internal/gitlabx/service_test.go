@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
 )
 
 // TestRequestTimeoutIsApplied guards that cfg.RequestTimeout is wired into the

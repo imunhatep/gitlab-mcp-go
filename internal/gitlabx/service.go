@@ -3,7 +3,7 @@ package gitlabx
 import (
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
 )
 
 // Service wraps the GitLab client with host-guarded project resolution.

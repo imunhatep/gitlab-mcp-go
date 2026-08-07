@@ -7,8 +7,8 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
-	"github.com/imunhatep/gitlab-mcp/internal/gitlabx"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/gitlabx"
 )
 
 type fakeArtifacts struct{}

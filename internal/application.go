@@ -10,7 +10,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"github.com/imunhatep/gitlab-mcp/internal/version"
+	"github.com/imunhatep/gitlab-mcp-go/internal/version"
 )
 
 // NewApp builds the root CLI command. Subcommands are attached by main.
