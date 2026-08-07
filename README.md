@@ -14,6 +14,25 @@ Or download a prebuilt binary from the [Releases](https://github.com/imunhatep/g
 page — archives are published for `darwin` and `linux` on `amd64` and `arm64`.
 Each release also ships a `checksums.txt` for verification.
 
+## Container image
+
+Every release publishes a multi-arch (`linux/amd64`, `linux/arm64`) image built
+from the repo's `Containerfile` to GitHub Container Registry, tagged with the
+release version (plus `latest` for non-prerelease tags):
+
+    podman run --rm \
+      --name gitlab-mcp \
+      --network host \
+      -e GITLAB_URL=https://gitlab.example.com \
+      -e GITLAB_TOKEN=glpat-xxxxxxxx \
+      -e GITLAB_MCP_LISTEN=127.0.0.1:3030 \
+      ghcr.io/imunhatep/gitlab-mcp:latest
+
+With `--network host` the container shares the host's network namespace, so
+binding to `127.0.0.1:3030` keeps the server reachable from the host (and from
+Claude Code) while staying off any external interface. Add `-e
+GITLAB_MCP_READ_ONLY=true` to drop the write tools.
+
 ## Configuration
 
 Set `GITLAB_URL` and `GITLAB_TOKEN` in the environment, then run the server:
@@ -98,6 +117,8 @@ server.
 ## Tools
 
 Discovery: `list_groups`, `list_projects`, `list_group_projects`, `search`.
+Users: `list_users`, `get_current_user`, `get_user`, `get_user_activity`
+(contribution events by user id or username).
 Code: `get_file_contents`, `list_repository_tree`.
 Pipelines/Jobs: `list_pipelines`, `get_pipeline`, `list_pipeline_jobs`,
 `list_pipeline_bridges` (trigger jobs → downstream/child pipelines), `get_job`,

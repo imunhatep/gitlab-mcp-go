@@ -27,6 +27,7 @@ func New(cfg *config.Config, svc *gitlabx.Service) *server.MCPServer {
 		server.WithHooks((&mcpLogger{}).hooks()),
 	)
 	tools.RegisterProjects(s, svc, cfg)
+	tools.RegisterUsers(s, svc, cfg)
 	tools.RegisterSearch(s, svc, cfg)
 	tools.RegisterPipelines(s, svc, cfg)
 	tools.RegisterArtifacts(s, svc, cfg)
