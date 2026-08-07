@@ -6,7 +6,7 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
 )
 
 // SearchBackend is satisfied by *gitlabx.Service.

@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
-	"github.com/imunhatep/gitlab-mcp/internal/gitlabx"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/gitlabx"
 )
 
 // TestToolsListOverHTTP boots the full MCP HTTP handler (as returned by

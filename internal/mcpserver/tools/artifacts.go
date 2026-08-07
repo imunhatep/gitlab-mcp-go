@@ -6,8 +6,8 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
-	"github.com/imunhatep/gitlab-mcp/internal/gitlabx"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/gitlabx"
 )
 
 type ArtifactsBackend interface {

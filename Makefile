@@ -1,5 +1,5 @@
 BINARY := gitlab-mcp
-PKG := github.com/imunhatep/gitlab-mcp
+PKG := github.com/imunhatep/gitlab-mcp-go
 VERSION ?= dev
 COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
 LDFLAGS := -X $(PKG)/internal/version.Version=$(VERSION) -X $(PKG)/internal/version.Commit=$(COMMIT)
@@ -24,7 +24,7 @@ image:
 		-t $(IMAGE):$(VERSION) .
 
 # Build a multi-arch manifest. Use IMAGE=registry/name to push, e.g.:
-#   make image-multiarch IMAGE=ghcr.io/imunhatep/gitlab-mcp
+#   make image-multiarch IMAGE=ghcr.io/imunhatep/gitlab-mcp-go
 image-multiarch:
 	podman build --platform $(PLATFORMS) --manifest $(IMAGE):$(VERSION) \
 		--build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) .

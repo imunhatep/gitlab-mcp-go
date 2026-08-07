@@ -7,8 +7,8 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/urfave/cli/v3"
 
-	"github.com/imunhatep/gitlab-mcp/internal"
-	"github.com/imunhatep/gitlab-mcp/internal/command"
+	"github.com/imunhatep/gitlab-mcp-go/internal"
+	"github.com/imunhatep/gitlab-mcp-go/internal/command"
 )
 
 func main() {

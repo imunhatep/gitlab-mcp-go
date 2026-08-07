@@ -6,7 +6,7 @@ import (
 
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 
-	"github.com/imunhatep/gitlab-mcp/internal/logcompact"
+	"github.com/imunhatep/gitlab-mcp-go/internal/logcompact"
 )
 
 func (s *Service) ListPipelines(ctx context.Context, project, ref, status string, page int) ([]*gitlab.PipelineInfo, error) {

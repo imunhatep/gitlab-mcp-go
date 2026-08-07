@@ -1,4 +1,4 @@
-module github.com/imunhatep/gitlab-mcp
+module github.com/imunhatep/gitlab-mcp-go
 
 go 1.26.5
 

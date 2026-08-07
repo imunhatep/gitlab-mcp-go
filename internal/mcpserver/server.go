@@ -10,10 +10,10 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/rs/zerolog/log"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
-	"github.com/imunhatep/gitlab-mcp/internal/gitlabx"
-	"github.com/imunhatep/gitlab-mcp/internal/mcpserver/tools"
-	"github.com/imunhatep/gitlab-mcp/internal/version"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/gitlabx"
+	"github.com/imunhatep/gitlab-mcp-go/internal/mcpserver/tools"
+	"github.com/imunhatep/gitlab-mcp-go/internal/version"
 )
 
 // New builds the MCP server and registers every tool group. Write tools are

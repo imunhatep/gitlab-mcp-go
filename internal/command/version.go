@@ -7,7 +7,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"github.com/imunhatep/gitlab-mcp/internal/version"
+	"github.com/imunhatep/gitlab-mcp-go/internal/version"
 )
 
 // VersionCommand prints build metadata.

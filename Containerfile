@@ -23,8 +23,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
     -ldflags "-s -w \
-    -X github.com/imunhatep/gitlab-mcp/internal/version.Version=${VERSION} \
-    -X github.com/imunhatep/gitlab-mcp/internal/version.Commit=${COMMIT}" \
+    -X github.com/imunhatep/gitlab-mcp-go/internal/version.Version=${VERSION} \
+    -X github.com/imunhatep/gitlab-mcp-go/internal/version.Commit=${COMMIT}" \
     -o /out/gitlab-mcp ./cmd/gitlab-mcp
 
 FROM gcr.io/distroless/static-debian12:nonroot

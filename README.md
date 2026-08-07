@@ -1,4 +1,4 @@
-# gitlab-mcp
+# gitlab-mcp-go
 
 An HTTP [MCP](https://modelcontextprotocol.io) server that exposes a GitLab
 instance to Claude Code: read code, CI pipelines/jobs/logs, artifacts, and
@@ -8,9 +8,9 @@ merge requests; perform guarded write operations.
 
 Install the latest release with Go:
 
-    go install github.com/imunhatep/gitlab-mcp/cmd/gitlab-mcp@latest
+    go install github.com/imunhatep/gitlab-mcp-go/cmd/gitlab-mcp@latest
 
-Or download a prebuilt binary from the [Releases](https://github.com/imunhatep/gitlab-mcp/releases)
+Or download a prebuilt binary from the [Releases](https://github.com/imunhatep/gitlab-mcp-go/releases)
 page — archives are published for `darwin` and `linux` on `amd64` and `arm64`.
 Each release also ships a `checksums.txt` for verification.
 
@@ -20,18 +20,22 @@ Every release publishes a multi-arch (`linux/amd64`, `linux/arm64`) image built
 from the repo's `Containerfile` to GitHub Container Registry, tagged with the
 release version (plus `latest` for non-prerelease tags):
 
-    podman run --rm \
-      --name gitlab-mcp \
-      --network host \
-      -e GITLAB_URL=https://gitlab.example.com \
-      -e GITLAB_TOKEN=glpat-xxxxxxxx \
-      -e GITLAB_MCP_LISTEN=127.0.0.1:3030 \
-      ghcr.io/imunhatep/gitlab-mcp:latest
+    export GITLAB_URL=https://gitlab.example.com
+    export GITLAB_TOKEN=glpat-xxxxxxxx
 
-With `--network host` the container shares the host's network namespace, so
-binding to `127.0.0.1:3030` keeps the server reachable from the host (and from
-Claude Code) while staying off any external interface. Add `-e
-GITLAB_MCP_READ_ONLY=true` to drop the write tools.
+    podman run --rm -d \
+      --name gitlab-mcp \
+      -e GITLAB_URL \
+      -e GITLAB_TOKEN \
+      -p 127.0.0.1:3030:3030 \
+      ghcr.io/imunhatep/gitlab-mcp-go:latest
+
+`-e GITLAB_URL` / `-e GITLAB_TOKEN` pass the values through from the host
+environment, so the token never appears in the command line or shell history.
+The image listens on `0.0.0.0:3030` inside the container; publishing it as
+`127.0.0.1:3030` keeps it reachable from the host (and from Claude Code) while
+staying off any external interface. Add `-e GITLAB_MCP_READ_ONLY=true` to drop
+the write tools.
 
 ## Configuration
 

@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/imunhatep/gitlab-mcp/internal/config"
+	"github.com/imunhatep/gitlab-mcp-go/internal/config"
 )
 
 // newTestService returns a Service whose client talks to the given handler.
