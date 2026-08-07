@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/mark3labs/mcp-go/mcp"
@@ -16,19 +17,38 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// syncBuffer is a bytes.Buffer safe for concurrent use: log lines are written
+// from server goroutines while the test reads them.
+type syncBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *syncBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *syncBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
+}
+
 // captureTrace redirects the global logger to a buffer at trace level for the
 // duration of the test.
-func captureTrace(t *testing.T) *bytes.Buffer {
+func captureTrace(t *testing.T) *syncBuffer {
 	t.Helper()
-	var buf bytes.Buffer
+	buf := &syncBuffer{}
 	oldLogger, oldLevel := log.Logger, zerolog.GlobalLevel()
-	log.Logger = zerolog.New(&buf)
+	log.Logger = zerolog.New(buf)
 	zerolog.SetGlobalLevel(zerolog.TraceLevel)
 	t.Cleanup(func() {
 		log.Logger = oldLogger
 		zerolog.SetGlobalLevel(oldLevel)
 	})
-	return &buf
+	return buf
 }
 
 func TestContentSizeSumsToolText(t *testing.T) {
@@ -94,6 +114,10 @@ func TestLogHTTPRequestResponse(t *testing.T) {
 	resp, err := http.DefaultClient.Do(req)
 	require.NoError(t, err)
 	_ = resp.Body.Close()
+
+	// Close waits for in-flight handlers, so the response log line — emitted
+	// after the inner handler returns — is guaranteed to be in the buffer.
+	ts.Close()
 
 	out := buf.String()
 	// request (debug) + response (info) tagged with the transport.
