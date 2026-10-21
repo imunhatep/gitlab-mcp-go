@@ -52,11 +52,11 @@ func TestResolveGroup(t *testing.T) {
 		want    string
 		wantErr error
 	}{
-		{"subgroup path", "prod-ops/terraform-projects", "prod-ops/terraform-projects", nil},
-		{"top-level group", "prod-ops", "prod-ops", nil},
+		{"subgroup path", "my-group/my-subgroup", "my-group/my-subgroup", nil},
+		{"top-level group", "my-group", "my-group", nil},
 		{"numeric id", "1282", "1282", nil},
-		{"https url matching host", "https://gitlab.example.com/prod-ops/terraform-projects", "prod-ops/terraform-projects", nil},
-		{"wrong host https", "https://other.com/prod-ops", "", ErrHostMismatch},
+		{"https url matching host", "https://gitlab.example.com/my-group/my-subgroup", "my-group/my-subgroup", nil},
+		{"wrong host https", "https://other.com/my-group", "", ErrHostMismatch},
 		{"empty", "", "", ErrValidation},
 		{"whitespace", "   ", "", ErrValidation},
 	}
@@ -78,7 +78,7 @@ func TestResolveGroup(t *testing.T) {
 // difference from ResolveProject: a single-segment, top-level group path
 // (no "/") is valid for groups, since top-level GitLab groups have no parent.
 func TestResolveGroup_AllowsSingleSegment(t *testing.T) {
-	got, err := ResolveGroup("gitlab.example.com", "prod-ops")
+	got, err := ResolveGroup("gitlab.example.com", "my-group")
 	require.NoError(t, err)
-	assert.Equal(t, "prod-ops", got)
+	assert.Equal(t, "my-group", got)
 }

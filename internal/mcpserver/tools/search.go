@@ -34,7 +34,7 @@ func RegisterSearch(s *server.MCPServer, b SearchBackend, cfg *config.Config) []
 			"what to search: projects | blobs | issues | merge_requests | commits | "+
 				"milestones | wiki_blobs | users | snippet_titles | notes")),
 		mcp.WithString("query", mcp.Required(), mcp.Description("search term (required by the GitLab API)")),
-		mcp.WithString("group", mcp.Description("limit to a group: id or full path, e.g. prod-ops/terraform-projects")),
+		mcp.WithString("group", mcp.Description("limit to a group: id or full path, e.g. my-group/my-subgroup")),
 		mcp.WithString("project", mcp.Description("limit to a project: id or group/repo path (takes precedence over group)")),
 		mcp.WithString("ref", mcp.Description("branch/tag/commit, for blobs and commits scopes")),
 		mcp.WithNumber("page", mcp.Description("1-based page number")),

@@ -40,7 +40,7 @@ func ResolveProject(configuredHost, project string) (string, error) {
 // as a group identifier.
 //
 // Unlike ResolveProject, a single path segment is valid here: top-level
-// GitLab groups have no parent, so "prod-ops" (or a numeric group id such as
+// GitLab groups have no parent, so "my-group" (or a numeric group id such as
 // "1282") is a legitimate group reference on its own. Accepted forms are a
 // bare path, an https URL, or an "git@host:group/subgroup" SSH-style
 // reference. A reference carrying a different host yields ErrHostMismatch.

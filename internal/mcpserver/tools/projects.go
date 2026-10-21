@@ -54,7 +54,7 @@ func RegisterProjects(s *server.MCPServer, b ProjectsBackend, cfg *config.Config
 	add(mcp.NewTool("list_group_projects",
 		mcp.WithDescription("List the projects belonging to a GitLab group (GET /groups/:id/projects). "+
 			"Use this to enumerate a group's projects; use `search` for filtered queries."),
-		mcp.WithString("group", mcp.Required(), mcp.Description("group id or full path, e.g. prod-ops/terraform-projects")),
+		mcp.WithString("group", mcp.Required(), mcp.Description("group id or full path, e.g. my-group/my-subgroup")),
 		mcp.WithBoolean("include_subgroups", mcp.Description("also include projects from subgroups (default true)")),
 		mcp.WithString("search", mcp.Description("filter by project name/path substring")),
 		mcp.WithNumber("page", mcp.Description("1-based page number")),

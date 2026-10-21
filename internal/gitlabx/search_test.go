@@ -33,13 +33,13 @@ func TestSearchBlobsByGroup(t *testing.T) {
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, "blobs", r.URL.Query().Get("scope"))
 		assert.Equal(t, "needle", r.URL.Query().Get("search"))
-		assert.Contains(t, r.URL.EscapedPath(), url.PathEscape("prod-ops/terraform-projects"))
+		assert.Contains(t, r.URL.EscapedPath(), url.PathEscape("my-group/my-subgroup"))
 		_ = json.NewEncoder(w).Encode([]map[string]any{{"basename": "x"}})
 	})
 	svc, ts := newTestService(t, h)
 	defer ts.Close()
 
-	got, err := svc.Search(context.Background(), "blobs", "needle", "prod-ops/terraform-projects", "", "", 1)
+	got, err := svc.Search(context.Background(), "blobs", "needle", "my-group/my-subgroup", "", "", 1)
 	require.NoError(t, err)
 	blobs, ok := got.([]*gitlab.Blob)
 	require.True(t, ok)
@@ -96,7 +96,7 @@ func TestSearchSnippetTitlesUnsupportedAtGroupLevel(t *testing.T) {
 	svc, ts := newTestService(t, failIfCalled(t))
 	defer ts.Close()
 
-	_, err := svc.Search(context.Background(), "snippet_titles", "foo", "prod-ops", "", "", 1)
+	_, err := svc.Search(context.Background(), "snippet_titles", "foo", "my-group", "", "", 1)
 	assert.ErrorIs(t, err, ErrValidation)
 }
 

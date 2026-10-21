@@ -74,28 +74,28 @@ func TestGetFileBinaryBase64(t *testing.T) {
 
 func TestListGroupProjects(t *testing.T) {
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Contains(t, r.URL.EscapedPath(), "prod-ops%2Fterraform-projects")
+		assert.Contains(t, r.URL.EscapedPath(), "my-group%2Fmy-subgroup")
 		assert.Equal(t, "true", r.URL.Query().Get("include_subgroups"))
 		_ = json.NewEncoder(w).Encode([]map[string]any{{"id": 1, "name": "foo"}})
 	})
 	svc, ts := newTestService(t, h)
 	defer ts.Close()
 
-	got, err := svc.ListGroupProjects(context.Background(), "prod-ops/terraform-projects", true, "", 1)
+	got, err := svc.ListGroupProjects(context.Background(), "my-group/my-subgroup", true, "", 1)
 	require.NoError(t, err)
 	assert.Len(t, got, 1)
 }
 
 func TestListGroupProjectsExcludeSubgroups(t *testing.T) {
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Contains(t, r.URL.EscapedPath(), "prod-ops%2Fterraform-projects")
+		assert.Contains(t, r.URL.EscapedPath(), "my-group%2Fmy-subgroup")
 		assert.Equal(t, "false", r.URL.Query().Get("include_subgroups"))
 		_ = json.NewEncoder(w).Encode([]map[string]any{{"id": 1, "name": "foo"}})
 	})
 	svc, ts := newTestService(t, h)
 	defer ts.Close()
 
-	got, err := svc.ListGroupProjects(context.Background(), "prod-ops/terraform-projects", false, "", 1)
+	got, err := svc.ListGroupProjects(context.Background(), "my-group/my-subgroup", false, "", 1)
 	require.NoError(t, err)
 	assert.Len(t, got, 1)
 }

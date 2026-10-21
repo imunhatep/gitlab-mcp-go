@@ -160,8 +160,8 @@ supports global only, and `notes` supports project only.
 
 Examples:
 
-    search(scope="blobs", query="TODO", group="prod-ops/terraform-projects")
-    search(scope="merge_requests", query="fix login", project="prod-ops/terraform-projects/api")
+    search(scope="blobs", query="TODO", group="my-group/my-subgroup")
+    search(scope="merge_requests", query="fix login", project="my-group/my-subgroup/api")
 
 ### `list_group_projects`
 
@@ -170,7 +170,7 @@ list everything in a group rather than filtering by a search term.
 
 | Param | Required | Notes |
 |-------|----------|-------|
-| `group` | yes | group id or full path, e.g. `prod-ops/terraform-projects` |
+| `group` | yes | group id or full path, e.g. `my-group/my-subgroup` |
 | `include_subgroups` | no | also include projects from subgroups (default `true`) |
 | `search` | no | filter by project name/path substring |
 | `page` | no | 1-based page number |
