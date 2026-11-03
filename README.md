@@ -107,7 +107,7 @@ Logging spans three layers:
 | debug | `4`  | Adds a line per request: `[mcp] http request` (transport, client IP, method, path, user agent), `[mcp] request`, and `[gitlab] request` (method + URL). |
 | trace | `5`  | Adds full HTTP request headers and body, full MCP request params and response content, and GitLab request headers. |
 
-Credentials (`Authorization`, `Private-Token`, `Cookie`, …) are redacted in
+Credentials (`Authorization`, `Private-Token`, `Job-Token`, `Cookie`, …) are redacted in
 header logs, and GitLab/response sizes are measured as the body is streamed, so
 large job traces and artifacts are counted without being buffered in memory.
 
@@ -117,6 +117,23 @@ give each a distinct `--log-name` (or `GITLAB_MCP_LOG_NAME`) and filter by
 `service=…` to isolate one server's logs. The `[mcp]`/`[gitlab]` message
 prefixes identify the subsystem *within* a server; `service` identifies *which*
 server.
+
+## Secret redaction
+
+Tool results go straight to the model, so every result is scrubbed before it
+is returned:
+
+- Any JSON key that names a credential — `token`, `password`, `secret`, or
+  ending in `_token`/`_password`/`_secret` — is replaced with `[REDACTED]` at
+  any depth. This covers `runners_token` on projects and groups (including
+  nested ones such as a job's `project` or a fork's parent) and runner `token`.
+- GitLab-prefixed tokens (`glpat-`, `glrt-`, `gldt-`, `glcbt-`, `GR1348941…`,
+  etc.) and passwords in URL userinfo (`https://user:pass@host`, e.g.
+  `import_url`) are masked inside any string, including job logs, file
+  contents, MR descriptions and error messages.
+
+Redaction is best-effort for free text: an unprefixed secret printed into a
+job log or committed to a file is not recognised.
 
 ## Tools
 

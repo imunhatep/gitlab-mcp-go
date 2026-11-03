@@ -187,7 +187,7 @@ func redactHTTPHeaders(h http.Header) http.Header {
 	if out == nil {
 		return nil
 	}
-	for _, k := range []string{"Authorization", "Cookie", "X-Api-Key"} {
+	for _, k := range []string{"Authorization", "Proxy-Authorization", "Private-Token", "Job-Token", "Cookie", "X-Api-Key"} {
 		if _, ok := out[k]; ok {
 			out.Set(k, "REDACTED")
 		}

@@ -7,8 +7,14 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
+// jsonResult encodes v as the tool result, with secrets redacted. Every tool
+// must return through here or errResult so nothing bypasses redaction.
 func jsonResult(v any) (*mcp.CallToolResult, error) {
-	b, err := json.MarshalIndent(v, "", "  ")
+	clean, err := redactJSON(v)
+	if err != nil {
+		return mcp.NewToolResultError("failed to encode result: " + err.Error()), nil
+	}
+	b, err := json.MarshalIndent(clean, "", "  ")
 	if err != nil {
 		return mcp.NewToolResultError("failed to encode result: " + err.Error()), nil
 	}
@@ -16,7 +22,7 @@ func jsonResult(v any) (*mcp.CallToolResult, error) {
 }
 
 func errResult(err error) (*mcp.CallToolResult, error) {
-	return mcp.NewToolResultError(err.Error()), nil
+	return mcp.NewToolResultError(redactString(err.Error())), nil
 }
 
 // optPage reads an optional 1-based "page" argument, defaulting to 1.
