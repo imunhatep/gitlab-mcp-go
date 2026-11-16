@@ -36,6 +36,15 @@ func New(cfg *config.Config, svc *gitlabx.Service) *server.MCPServer {
 	return s
 }
 
+const (
+	// heartbeatInterval is how often an idle listening stream carries a
+	// ping, well inside client idle limits.
+	heartbeatInterval = 30 * time.Second
+	// sessionIdleTTL releases the state of sessions that saw no request and
+	// no heartbeat for this long.
+	sessionIdleTTL = 30 * time.Minute
+)
+
 // newMux builds the HTTP routes. A single MCPServer instance backs both
 // transports:
 //   - Streamable HTTP (the current MCP spec) at /mcp
@@ -48,16 +57,32 @@ func New(cfg *config.Config, svc *gitlabx.Service) *server.MCPServer {
 func newMux(cfg *config.Config, svc *gitlabx.Service) *http.ServeMux {
 	mcp := New(cfg, svc)
 
+	// Claude Code drops a GET /mcp listening stream that has carried nothing
+	// for ~6 minutes, and after three such drops in a row it discards the
+	// session and re-initializes (logs showed one re-init per ~18 minutes per
+	// client, around the clock). The heartbeat pings on that stream, which
+	// resets the client's error count. Sessions whose client goes away
+	// without a DELETE are otherwise never released; the idle TTL sweeps
+	// them, and the heartbeat keeps live ones from counting as idle.
+	httpOpts := []server.StreamableHTTPOption{
+		server.WithHeartbeatInterval(heartbeatInterval),
+		server.WithSessionIdleTTL(sessionIdleTTL),
+	}
+	sseOpts := []server.SSEOption{
+		server.WithKeepAlive(true),
+		server.WithKeepAliveInterval(heartbeatInterval),
+	}
+
 	mux := http.NewServeMux()
 	// Each transport is wrapped so the HTTP layer (client IP, method, path,
 	// headers/body, status/size/latency) is logged and tagged with which
 	// protocol served the request.
-	mux.Handle("/mcp", logHTTP("streamable-http", server.NewStreamableHTTPServer(mcp)))
+	mux.Handle("/mcp", logHTTP("streamable-http", server.NewStreamableHTTPServer(mcp, httpOpts...)))
 
 	// The SSE server routes both /sse and /message through its ServeHTTP,
 	// which also applies DNS-rebinding protection (the standalone SSEHandler
 	// and MessageHandler do not).
-	sse := server.NewSSEServer(mcp)
+	sse := server.NewSSEServer(mcp, sseOpts...)
 	mux.Handle("/sse", logHTTP("sse", sse))
 	mux.Handle("/message", logHTTP("sse", sse))
 
